@@ -70,11 +70,7 @@
             }
         }
 
-        .story-page h2 {
-            color: #667eea;
-            margin-bottom: 20px;
-            font-size: 1.8em;
-        }
+
 
         .story-page p {
             line-height: 1.8;
@@ -92,6 +88,43 @@
             overflow: hidden;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
             position: relative;
+        }
+
+        .chapter-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .chapter-number {
+            font-size: 4em;
+            font-weight: bold;
+            color: #667eea;
+            margin-right: 20px;
+            text-shadow: 2px 2px 4px rgba(102, 126, 234, 0.3);
+            min-width: 100px;
+            text-align: center;
+        }
+
+        .chapter-title-wrapper {
+            flex: 1;
+        }
+
+        .chapter-label {
+            font-size: 0.9em;
+            color: #764ba2;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .chapter-title {
+            font-size: 1.8em;
+            color: #667eea;
+            margin: 0;
         }
 
         /* Page 1 - Bored Kid */
@@ -547,42 +580,52 @@
         // Story data structure
         let storyPages = [
             {
+                chapter: "I",
                 title: "A Bored Kid",
                 content: "It is a story about a kid who was bored with just sitting in his bed. He stared at the ceiling, counting the cracks and wishing for something exciting to happen."
             },
             {
+                chapter: "II",
                 title: "The Wizard Appears",
                 content: "Suddenly, a wizard appeared! With a flash of purple smoke and a whoosh of his staff, he materialized right in the middle of the room. The kid couldn't believe his eyes."
             },
             {
+                chapter: "III",
                 title: "The Transformation",
                 content: "The wizard turned the kid into a baby with a flick of his wand! Everything became so big and confusing. The kid could barely understand what was happening as he gurgled and cooed."
             },
             {
+                chapter: "IV",
                 title: "A Weird Place",
                 content: "Somehow, they appeared in a weird place. It was unlike anything the kid had ever seen - floating rocks, upside-down trees, and a sky that shifted colors every few seconds. Then the wizard turned the kid back into a kid."
             },
             {
+                chapter: "V",
                 title: "The Wizard Vanishes",
                 content: "Somehow, the wizard disappeared without a trace. No smoke, no sound, just... gone. The kid was left alone in this strange place, wondering what to do next."
             },
             {
+                chapter: "VI",
                 title: "The Portal Opens",
                 content: "Suddenly, a portal opened with a swirling blue light! It hummed with energy and seemed to beckon the kid forward. Without thinking twice, the kid went into the portal."
             },
             {
+                chapter: "VII",
                 title: "Back to the Bedroom",
                 content: "The portal went from the weird place to his bedroom, but something was weird. His bedroom was losing color, as if time had stopped completely. The reds faded to pink, the blues to gray, and everything seemed frozen in place."
             },
             {
+                chapter: "VIII",
                 title: "Growing Worried",
                 content: "The kid was starting to get worried. \"Oh no, oh no,\" he said to himself, his heart racing. What was happening to his world? Was this permanent?"
             },
             {
+                chapter: "IX",
                 title: "Another Portal",
                 content: "Suddenly, a portal opened. \"Huh, what is that?\" he said, both curious and cautious. This portal glowed with a golden light, different from the blue one before."
             },
             {
+                chapter: "X",
                 title: "The World of Time",
                 content: "The portal went from his bedroom to another weird place. When he entered the portal, he saw a girl who said, \"Hey, you kid, if you're asking yourself where you are, it can be confusing, but let's call this the world of time.\""
             }
@@ -609,7 +652,13 @@
 
                 let content = `
                     <div class="page-illustration illustration-${index + 1}"></div>
-                    <h2>${page.title}</h2>
+                    <div class="chapter-header">
+                        <div class="chapter-number">${page.chapter}</div>
+                        <div class="chapter-title-wrapper">
+                            <div class="chapter-label">Chapter ${page.chapter}</div>
+                            <h2 class="chapter-title">${page.title}</h2>
+                        </div>
+                    </div>
                     <p>${page.content}</p>
                 `;
 
@@ -686,8 +735,13 @@
             const content = contentInput.value.trim();
 
             if (title && content) {
+                // Determine next chapter number (Roman numerals)
+                const romanNumerals = ['XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX'];
+                const nextChapter = romanNumerals[storyPages.length - 10] || (storyPages.length + 1);
+
                 // Add new page
                 storyPages.push({
+                    chapter: nextChapter,
                     title: title,
                     content: content
                 });
