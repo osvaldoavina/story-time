@@ -129,128 +129,266 @@
 
         /* Page 1 - Bored Kid */
         .illustration-1 {
-            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            background: linear-gradient(to bottom, #87CEEB 0%, #E0F6FF 50%, #8B7355 50%, #A0826D 100%);
             position: relative;
+            overflow: hidden;
         }
 
+        /* Window */
         .illustration-1::before {
-            content: '🛏️';
-            font-size: 120px;
+            content: '';
             position: absolute;
-            bottom: 40px;
+            top: 30px;
+            right: 50px;
+            width: 100px;
+            height: 120px;
+            background: linear-gradient(135deg, #B0E0E6 0%, #87CEEB 100%);
+            border: 8px solid #654321;
+            box-shadow: inset 0 0 30px rgba(255, 255, 255, 0.5), 0 5px 20px rgba(0, 0, 0, 0.3);
         }
 
+        /* Bed */
         .illustration-1::after {
-            content: '😐';
-            font-size: 80px;
+            content: '';
             position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
+            bottom: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 80px;
+            background: linear-gradient(to bottom, #8B4513 0%, #654321 20%, #DEB887 20%, #D2B48C 100%);
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Kid on bed */
+        .illustration-1 .kid {
+            position: absolute;
+            bottom: 135px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            background: #FFD8A8;
+            border-radius: 50%;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Kid's body */
+        .illustration-1 .kid::before {
+            content: '';
+            position: absolute;
+            bottom: -35px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 40px;
+            background: #4A90E2;
+            border-radius: 10px 10px 5px 5px;
+        }
+
+        /* Bored expression - eyes */
+        .illustration-1 .kid::after {
+            content: '- -';
+            position: absolute;
+            top: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+            letter-spacing: 8px;
         }
 
         /* Page 2 - Wizard Appears */
         .illustration-2 {
-            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            background: radial-gradient(circle at center, #9D4EDD 0%, #5A189A 50%, #240046 100%);
             position: relative;
-            animation: sparkle 2s infinite;
+            overflow: hidden;
+            animation: magicPulse 2s infinite;
         }
 
-        .illustration-2::before {
-            content: '🧙‍♂️';
-            font-size: 140px;
-            position: absolute;
-        }
-
-        .illustration-2::after {
-            content: '✨';
-            font-size: 60px;
-            position: absolute;
-            top: 20px;
-            right: 50px;
-            animation: twinkle 1.5s infinite;
-        }
-
-        @keyframes sparkle {
+        @keyframes magicPulse {
             0%, 100% { filter: brightness(1); }
-            50% { filter: brightness(1.2); }
+            50% { filter: brightness(1.3); }
         }
 
-        @keyframes twinkle {
+        /* Wizard figure */
+        .illustration-2::before {
+            content: '';
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 60px solid transparent;
+            border-right: 60px solid transparent;
+            border-bottom: 150px solid #4A0080;
+            filter: drop-shadow(0 0 20px #9D4EDD);
+        }
+
+        /* Wizard hat */
+        .illustration-2::after {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 40px solid transparent;
+            border-right: 40px solid transparent;
+            border-bottom: 80px solid #1A0033;
+            filter: drop-shadow(0 0 15px #FFD700);
+            animation: wizardFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes wizardFloat {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        /* Magic sparkles */
+        .illustration-2 .sparkle1,
+        .illustration-2 .sparkle2,
+        .illustration-2 .sparkle3 {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, #FFD700 0%, transparent 70%);
+            border-radius: 50%;
+            animation: sparkleFloat 2s ease-in-out infinite;
+        }
+
+        .illustration-2 .sparkle1 {
+            top: 60px;
+            right: 80px;
+            animation-delay: 0s;
+        }
+
+        .illustration-2 .sparkle2 {
+            top: 100px;
+            right: 120px;
+            animation-delay: 0.5s;
+        }
+
+        .illustration-2 .sparkle3 {
+            top: 140px;
+            right: 90px;
+            animation-delay: 1s;
+        }
+
+        @keyframes sparkleFloat {
             0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.5; transform: scale(1.3); }
+            50% { opacity: 0.3; transform: scale(1.5); }
         }
 
         /* Page 3 - Transformation */
         .illustration-3 {
-            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            background: radial-gradient(circle at center, #FFF5E1 0%, #FFE4B5 30%, #FFA500 100%);
             position: relative;
+            overflow: hidden;
         }
 
+        /* Energy circle */
         .illustration-3::before {
-            content: '👶';
-            font-size: 120px;
+            content: '';
             position: absolute;
-            animation: grow 2s ease-in-out infinite;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 180px;
+            height: 180px;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.8) 0%, rgba(255, 165, 0, 0.4) 50%, transparent 70%);
+            border-radius: 50%;
+            animation: energyPulse 1.5s ease-in-out infinite;
         }
 
+        @keyframes energyPulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.6; }
+        }
+
+        /* Lightning bolts */
         .illustration-3::after {
             content: '⚡';
-            font-size: 80px;
             position: absolute;
+            font-size: 80px;
             top: 30px;
-            animation: pulse 1s infinite;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: boltStrike 0.8s ease-in-out infinite;
+            filter: drop-shadow(0 0 10px #FFD700);
         }
 
-        @keyframes grow {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.2); }
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.3; }
+        @keyframes boltStrike {
+            0%, 100% { opacity: 1; transform: translateX(-50%) translateY(0); }
+            50% { opacity: 0.3; transform: translateX(-50%) translateY(10px); }
         }
 
         /* Page 4 - Weird Place */
         .illustration-4 {
-            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #ffecd2 100%);
-            display: flex;
-            align-items: center;
-            justify-content: space-around;
+            background: linear-gradient(to bottom,
+                #FF6B9D 0%,
+                #FEC194 25%,
+                #EED971 50%,
+                #C5E99B 75%,
+                #9ED9D8 100%);
             position: relative;
-            overflow: visible;
+            overflow: hidden;
+            animation: skyShift 10s ease-in-out infinite;
         }
 
+        @keyframes skyShift {
+            0%, 100% { filter: hue-rotate(0deg); }
+            50% { filter: hue-rotate(30deg); }
+        }
+
+        /* Floating rocks */
         .illustration-4::before {
-            content: '🪨';
-            font-size: 70px;
+            content: '';
             position: absolute;
-            top: 20px;
-            left: 50px;
-            animation: float 3s ease-in-out infinite;
+            top: 60px;
+            left: 80px;
+            width: 80px;
+            height: 60px;
+            background: linear-gradient(135deg, #8B7355 0%, #A0826D 50%, #696969 100%);
+            border-radius: 40% 60% 50% 50%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), inset -5px -5px 10px rgba(0, 0, 0, 0.3);
+            animation: rockFloat 4s ease-in-out infinite;
         }
 
+        @keyframes rockFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(5deg); }
+        }
+
+        /* Upside-down tree */
         .illustration-4::after {
-            content: '🌳';
-            font-size: 90px;
+            content: '';
             position: absolute;
-            bottom: 0;
-            right: 80px;
+            bottom: 30px;
+            right: 100px;
+            width: 60px;
+            height: 100px;
+            background: linear-gradient(to bottom, #8B4513 0%, #654321 40%, #228B22 40%, #2E8B57 100%);
+            clip-path: polygon(50% 0%, 0% 40%, 30% 40%, 30% 100%, 70% 100%, 70% 40%, 100% 40%);
             transform: rotate(180deg);
+            box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.3);
         }
 
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-20px); }
+        /* Additional floating rock */
+        .illustration-4 .rock2 {
+            position: absolute;
+            top: 140px;
+            right: 60px;
+            width: 60px;
+            height: 45px;
+            background: linear-gradient(135deg, #A0826D 0%, #8B7355 50%, #696969 100%);
+            border-radius: 50% 40% 60% 50%;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            animation: rockFloat 3.5s ease-in-out infinite 0.5s;
         }
 
         /* Page 5 - Wizard Vanishes */
@@ -283,60 +421,160 @@
 
         /* Page 6 - Portal Opens */
         .illustration-6 {
-            background: radial-gradient(circle, #4facfe 0%, #00f2fe 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            background: radial-gradient(circle at center, #00D9FF 0%, #0080FF 30%, #0040C0 60%, #001A4D 100%);
             position: relative;
-            animation: portalPulse 2s infinite;
+            overflow: hidden;
         }
 
+        /* Portal outer ring */
         .illustration-6::before {
-            content: '🌀';
-            font-size: 180px;
+            content: '';
             position: absolute;
-            animation: spin 4s linear infinite;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 180px;
+            height: 180px;
+            border: 15px solid #00D9FF;
+            border-radius: 50%;
+            box-shadow:
+                0 0 30px #00D9FF,
+                inset 0 0 30px #00D9FF,
+                0 0 60px #0080FF,
+                inset 0 0 60px #0080FF;
+            animation: portalSpin 4s linear infinite;
         }
 
+        /* Portal inner swirl */
         .illustration-6::after {
-            content: '✨';
-            font-size: 70px;
+            content: '';
             position: absolute;
-            animation: twinkle 1s infinite;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle,
+                transparent 0%,
+                rgba(0, 217, 255, 0.3) 30%,
+                rgba(0, 128, 255, 0.6) 60%,
+                #0040C0 100%);
+            border-radius: 50%;
+            animation: portalSwirl 3s ease-in-out infinite;
         }
 
-        @keyframes spin {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
+        @keyframes portalSpin {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
         }
 
-        @keyframes portalPulse {
-            0%, 100% { box-shadow: inset 0 0 50px rgba(0, 242, 254, 0.5); }
-            50% { box-shadow: inset 0 0 80px rgba(0, 242, 254, 0.8); }
+        @keyframes portalSwirl {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(0.8);
+                opacity: 0.6;
+            }
+        }
+
+        /* Portal energy particles */
+        .illustration-6 .particle1,
+        .illustration-6 .particle2,
+        .illustration-6 .particle3 {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #00D9FF;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #00D9FF;
+            animation: particleOrbit 3s linear infinite;
+        }
+
+        .illustration-6 .particle1 {
+            top: 80px;
+            left: 50%;
+            animation-delay: 0s;
+        }
+
+        .illustration-6 .particle2 {
+            top: 50%;
+            right: 80px;
+            animation-delay: 1s;
+        }
+
+        .illustration-6 .particle3 {
+            bottom: 80px;
+            left: 50%;
+            animation-delay: 2s;
+        }
+
+        @keyframes particleOrbit {
+            0% { transform: rotate(0deg) translateX(100px) rotate(0deg); }
+            100% { transform: rotate(360deg) translateX(100px) rotate(-360deg); }
         }
 
         /* Page 7 - Back to Bedroom */
         .illustration-7 {
-            background: linear-gradient(135deg, #f5f5f5 0%, #d5d5d5 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            background: linear-gradient(to bottom, #D3D3D3 0%, #E8E8E8 50%, #B8B8B8 50%, #A9A9A9 100%);
             position: relative;
-            filter: grayscale(0.7);
+            filter: grayscale(0.9);
+            opacity: 0.85;
         }
 
+        /* Fading window */
         .illustration-7::before {
-            content: '🛏️';
-            font-size: 120px;
+            content: '';
             position: absolute;
+            top: 30px;
+            right: 50px;
+            width: 100px;
+            height: 120px;
+            background: linear-gradient(135deg, #C0C0C0 0%, #D3D3D3 100%);
+            border: 8px solid #808080;
+            opacity: 0.6;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Grayscale bed */
+        .illustration-7::after {
+            content: '';
+            position: absolute;
+            bottom: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 80px;
+            background: linear-gradient(to bottom, #696969 0%, #505050 20%, #BEBEBE 20%, #A9A9A9 100%);
+            border-radius: 10px;
+            opacity: 0.7;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Clock frozen */
+        .illustration-7 .clock {
+            position: absolute;
+            top: 50px;
+            left: 50px;
+            width: 60px;
+            height: 60px;
+            background: #A9A9A9;
+            border-radius: 50%;
+            border: 4px solid #696969;
             opacity: 0.5;
         }
 
-        .illustration-7::after {
-            content: '⏸️';
-            font-size: 80px;
+        .illustration-7 .clock::before {
+            content: '';
             position: absolute;
-            top: 30px;
+            top: 50%;
+            left: 50%;
+            width: 2px;
+            height: 20px;
+            background: #505050;
+            transform-origin: bottom center;
+            transform: translate(-50%, -100%);
         }
 
         /* Page 8 - Growing Worried */
@@ -371,66 +609,227 @@
 
         /* Page 9 - Another Portal */
         .illustration-9 {
-            background: radial-gradient(circle, #f6d365 0%, #fda085 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            background: radial-gradient(circle at center, #FFD700 0%, #FFA500 40%, #FF8C00 70%, #8B4500 100%);
             position: relative;
-            animation: goldenGlow 2s infinite;
+            overflow: hidden;
+            animation: goldenPulse 2.5s ease-in-out infinite;
         }
 
+        @keyframes goldenPulse {
+            0%, 100% {
+                box-shadow: inset 0 0 40px rgba(255, 215, 0, 0.6);
+                filter: brightness(1);
+            }
+            50% {
+                box-shadow: inset 0 0 80px rgba(255, 215, 0, 0.9);
+                filter: brightness(1.2);
+            }
+        }
+
+        /* Golden portal ring */
         .illustration-9::before {
-            content: '🌟';
-            font-size: 180px;
+            content: '';
             position: absolute;
-            animation: spin 3s linear infinite;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 160px;
+            height: 160px;
+            border: 12px solid #FFD700;
+            border-radius: 50%;
+            box-shadow:
+                0 0 30px #FFD700,
+                inset 0 0 30px #FFD700,
+                0 0 50px #FFA500;
+            animation: goldenSpin 3s linear infinite;
         }
 
+        /* Inner golden glow */
         .illustration-9::after {
-            content: '🤔';
-            font-size: 90px;
+            content: '';
             position: absolute;
-            bottom: 30px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle,
+                rgba(255, 255, 255, 0.8) 0%,
+                rgba(255, 215, 0, 0.6) 40%,
+                rgba(255, 165, 0, 0.4) 70%,
+                transparent 100%);
+            border-radius: 50%;
+            animation: goldenPulseInner 2s ease-in-out infinite;
         }
 
-        @keyframes goldenGlow {
-            0%, 100% { box-shadow: inset 0 0 40px rgba(253, 160, 133, 0.5); }
-            50% { box-shadow: inset 0 0 70px rgba(253, 160, 133, 0.9); }
+        @keyframes goldenSpin {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        @keyframes goldenPulseInner {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.8;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.3);
+                opacity: 0.4;
+            }
+        }
+
+        /* Golden rays */
+        .illustration-9 .ray1,
+        .illustration-9 .ray2,
+        .illustration-9 .ray3,
+        .illustration-9 .ray4 {
+            position: absolute;
+            width: 4px;
+            height: 60px;
+            background: linear-gradient(to bottom, #FFD700, transparent);
+            top: 50%;
+            left: 50%;
+            transform-origin: center bottom;
+            animation: rayRotate 4s linear infinite;
+        }
+
+        .illustration-9 .ray1 { transform: translate(-50%, -100%) rotate(0deg); }
+        .illustration-9 .ray2 { transform: translate(-50%, -100%) rotate(90deg); }
+        .illustration-9 .ray3 { transform: translate(-50%, -100%) rotate(180deg); }
+        .illustration-9 .ray4 { transform: translate(-50%, -100%) rotate(270deg); }
+
+        @keyframes rayRotate {
+            from { transform: translate(-50%, -100%) rotate(0deg); opacity: 0.8; }
+            to { transform: translate(-50%, -100%) rotate(360deg); opacity: 0.8; }
         }
 
         /* Page 10 - World of Time */
         .illustration-10 {
-            background: linear-gradient(135deg, #fa709a 0%, #fee140 50%, #30cfd0 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            background: linear-gradient(135deg,
+                #FF6B9D 0%,
+                #C239B3 20%,
+                #7209B7 40%,
+                #3A0CA3 60%,
+                #4361EE 80%,
+                #4CC9F0 100%);
             position: relative;
-            animation: colorShift 5s infinite;
+            overflow: hidden;
+            animation: timeShift 8s ease-in-out infinite;
         }
 
+        @keyframes timeShift {
+            0% { filter: hue-rotate(0deg) brightness(1); }
+            50% { filter: hue-rotate(180deg) brightness(1.1); }
+            100% { filter: hue-rotate(360deg) brightness(1); }
+        }
+
+        /* Large clock face */
         .illustration-10::before {
-            content: '👧';
-            font-size: 120px;
+            content: '';
             position: absolute;
-            left: 100px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, #FFF 0%, #E0E0E0 60%, #C0C0C0 100%);
+            border-radius: 50%;
+            border: 8px solid #FFD700;
+            box-shadow:
+                0 0 30px rgba(255, 215, 0, 0.8),
+                inset 0 0 20px rgba(0, 0, 0, 0.2);
         }
 
+        /* Clock hands */
         .illustration-10::after {
-            content: '⏰';
-            font-size: 100px;
+            content: '';
             position: absolute;
-            right: 100px;
-            animation: tick 1s infinite;
+            top: 50%;
+            left: 50%;
+            width: 4px;
+            height: 50px;
+            background: #333;
+            transform-origin: bottom center;
+            transform: translate(-50%, -100%) rotate(90deg);
+            animation: clockTick 4s steps(12) infinite;
         }
 
-        @keyframes colorShift {
-            0% { filter: hue-rotate(0deg); }
-            100% { filter: hue-rotate(360deg); }
+        @keyframes clockTick {
+            from { transform: translate(-50%, -100%) rotate(0deg); }
+            to { transform: translate(-50%, -100%) rotate(360deg); }
         }
 
-        @keyframes tick {
-            0%, 100% { transform: rotate(-10deg); }
-            50% { transform: rotate(10deg); }
+        /* Time gears */
+        .illustration-10 .gear1,
+        .illustration-10 .gear2 {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, #FFD700 0%, #FFA500 100%);
+            border-radius: 50%;
+            border: 6px dashed #8B4500;
+            animation: gearSpin 6s linear infinite;
+        }
+
+        .illustration-10 .gear1 {
+            top: 40px;
+            right: 60px;
+            animation-direction: normal;
+        }
+
+        .illustration-10 .gear2 {
+            bottom: 40px;
+            left: 60px;
+            animation-direction: reverse;
+            width: 50px;
+            height: 50px;
+        }
+
+        @keyframes gearSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Floating time particles */
+        .illustration-10 .time-particle1,
+        .illustration-10 .time-particle2,
+        .illustration-10 .time-particle3 {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            box-shadow: 0 0 15px #FFF;
+            animation: timeFloat 5s ease-in-out infinite;
+        }
+
+        .illustration-10 .time-particle1 {
+            top: 80px;
+            left: 40%;
+            animation-delay: 0s;
+        }
+
+        .illustration-10 .time-particle2 {
+            top: 180px;
+            right: 30%;
+            animation-delay: 1.5s;
+        }
+
+        .illustration-10 .time-particle3 {
+            top: 130px;
+            left: 20%;
+            animation-delay: 3s;
+        }
+
+        @keyframes timeFloat {
+            0%, 100% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: translateY(-30px) scale(1.3);
+                opacity: 0.5;
+            }
         }
 
         .navigation {
@@ -651,7 +1050,7 @@
                 pageDiv.id = `page-${index}`;
 
                 let content = `
-                    <div class="page-illustration illustration-${index + 1}"></div>
+                    <div class="page-illustration illustration-${index + 1}" id="illustration-${index + 1}"></div>
                     <div class="chapter-header">
                         <div class="chapter-number">${page.chapter}</div>
                         <div class="chapter-title-wrapper">
@@ -662,7 +1061,56 @@
                     <p>${page.content}</p>
                 `;
 
-                // Add continue section to the last page
+                // Add additional elements to specific illustrations
+                pageDiv.innerHTML = content;
+
+                // Add extra elements based on page
+                const illustration = pageDiv.querySelector('.page-illustration');
+                if (index === 0) { // Bored kid page
+                    const kid = document.createElement('div');
+                    kid.className = 'kid';
+                    illustration.appendChild(kid);
+                } else if (index === 1) { // Wizard page
+                    for (let i = 1; i <= 3; i++) {
+                        const sparkle = document.createElement('div');
+                        sparkle.className = `sparkle${i}`;
+                        illustration.appendChild(sparkle);
+                    }
+                } else if (index === 3) { // Weird place
+                    const rock = document.createElement('div');
+                    rock.className = 'rock2';
+                    illustration.appendChild(rock);
+                } else if (index === 5) { // Portal
+                    for (let i = 1; i <= 3; i++) {
+                        const particle = document.createElement('div');
+                        particle.className = `particle${i}`;
+                        illustration.appendChild(particle);
+                    }
+                } else if (index === 6) { // Bedroom
+                    const clock = document.createElement('div');
+                    clock.className = 'clock';
+                    illustration.appendChild(clock);
+                } else if (index === 8) { // Golden portal
+                    for (let i = 1; i <= 4; i++) {
+                        const ray = document.createElement('div');
+                        ray.className = `ray${i}`;
+                        illustration.appendChild(ray);
+                    }
+                } else if (index === 9) { // World of Time
+                    const gear1 = document.createElement('div');
+                    gear1.className = 'gear1';
+                    illustration.appendChild(gear1);
+
+                    const gear2 = document.createElement('div');
+                    gear2.className = 'gear2';
+                    illustration.appendChild(gear2);
+
+                    for (let i = 1; i <= 3; i++) {
+                        const particle = document.createElement('div');
+                        particle.className = `time-particle${i}`;
+                        illustration.appendChild(particle);
+                    }
+                }
                 if (index === storyPages.length - 1) {
                     content += `
                         <div class="continue-section">
