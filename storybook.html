@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The World of Time - Interactive Storybook</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .storybook-container {
+            max-width: 800px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .book-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .book-header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .book-header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .story-page {
+            padding: 50px;
+            min-height: 400px;
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .story-page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .story-page h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .story-page p {
+            line-height: 1.8;
+            font-size: 1.2em;
+            color: #333;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 50px;
+            background: #f8f9fa;
+            border-top: 2px solid #e9ecef;
+        }
+
+        .nav-button {
+            padding: 12px 30px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-button:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .prev-button {
+            background: #6c757d;
+            color: white;
+        }
+
+        .prev-button:hover:not(:disabled) {
+            background: #5a6268;
+            transform: translateX(-5px);
+        }
+
+        .next-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .next-button:hover:not(:disabled) {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .page-indicator {
+            font-size: 1.1em;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .continue-section {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 5px;
+        }
+
+        .continue-section h3 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .continue-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 1em;
+            font-family: 'Georgia', serif;
+            margin-top: 10px;
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .continue-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .add-button {
+            margin-top: 10px;
+            padding: 10px 25px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .add-button:hover {
+            background: #218838;
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 768px) {
+            .story-page {
+                padding: 30px 20px;
+            }
+
+            .navigation {
+                padding: 20px;
+            }
+
+            .book-header h1 {
+                font-size: 1.8em;
+            }
+
+            .nav-button {
+                padding: 10px 20px;
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="storybook-container">
+        <div class="book-header">
+            <h1>📖 The World of Time</h1>
+            <p>An Interactive Adventure</p>
+        </div>
+
+        <!-- Pages will be dynamically rendered here -->
+        <div id="storyPages"></div>
+
+        <div class="navigation">
+            <button class="nav-button prev-button" id="prevBtn" onclick="previousPage()">
+                ← Previous
+            </button>
+            <div class="page-indicator">
+                Page <span id="currentPage">1</span> of <span id="totalPages">1</span>
+            </div>
+            <button class="nav-button next-button" id="nextBtn" onclick="nextPage()">
+                Next →
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Story data structure
+        let storyPages = [
+            {
+                title: "A Bored Kid",
+                content: "It is a story about a kid who was bored with just sitting in his bed. He stared at the ceiling, counting the cracks and wishing for something exciting to happen."
+            },
+            {
+                title: "The Wizard Appears",
+                content: "Suddenly, a wizard appeared! With a flash of purple smoke and a whoosh of his staff, he materialized right in the middle of the room. The kid couldn't believe his eyes."
+            },
+            {
+                title: "The Transformation",
+                content: "The wizard turned the kid into a baby with a flick of his wand! Everything became so big and confusing. The kid could barely understand what was happening as he gurgled and cooed."
+            },
+            {
+                title: "A Weird Place",
+                content: "Somehow, they appeared in a weird place. It was unlike anything the kid had ever seen - floating rocks, upside-down trees, and a sky that shifted colors every few seconds. Then the wizard turned the kid back into a kid."
+            },
+            {
+                title: "The Wizard Vanishes",
+                content: "Somehow, the wizard disappeared without a trace. No smoke, no sound, just... gone. The kid was left alone in this strange place, wondering what to do next."
+            },
+            {
+                title: "The Portal Opens",
+                content: "Suddenly, a portal opened with a swirling blue light! It hummed with energy and seemed to beckon the kid forward. Without thinking twice, the kid went into the portal."
+            },
+            {
+                title: "Back to the Bedroom",
+                content: "The portal went from the weird place to his bedroom, but something was weird. His bedroom was losing color, as if time had stopped completely. The reds faded to pink, the blues to gray, and everything seemed frozen in place."
+            },
+            {
+                title: "Growing Worried",
+                content: "The kid was starting to get worried. \"Oh no, oh no,\" he said to himself, his heart racing. What was happening to his world? Was this permanent?"
+            },
+            {
+                title: "Another Portal",
+                content: "Suddenly, a portal opened. \"Huh, what is that?\" he said, both curious and cautious. This portal glowed with a golden light, different from the blue one before."
+            },
+            {
+                title: "The World of Time",
+                content: "The portal went from his bedroom to another weird place. When he entered the portal, he saw a girl who said, \"Hey, you kid, if you're asking yourself where you are, it can be confusing, but let's call this the world of time.\""
+            }
+        ];
+
+        let currentPageIndex = 0;
+
+        // Initialize the storybook
+        function initializeStorybook() {
+            renderPages();
+            updateNavigation();
+            showPage(0);
+        }
+
+        // Render all story pages
+        function renderPages() {
+            const container = document.getElementById('storyPages');
+            container.innerHTML = '';
+
+            storyPages.forEach((page, index) => {
+                const pageDiv = document.createElement('div');
+                pageDiv.className = 'story-page';
+                pageDiv.id = `page-${index}`;
+
+                let content = `
+                    <h2>${page.title}</h2>
+                    <p>${page.content}</p>
+                `;
+
+                // Add continue section to the last page
+                if (index === storyPages.length - 1) {
+                    content += `
+                        <div class="continue-section">
+                            <h3>Continue the Story!</h3>
+                            <p>What happens next? Add your own page to the story:</p>
+                            <input type="text" class="continue-input" id="newPageTitle" placeholder="Enter page title...">
+                            <textarea class="continue-input" id="newPageContent" placeholder="Write what happens next..."></textarea>
+                            <button class="add-button" onclick="addNewPage()">Add Page</button>
+                        </div>
+                    `;
+                }
+
+                pageDiv.innerHTML = content;
+                container.appendChild(pageDiv);
+            });
+
+            updatePageIndicator();
+        }
+
+        // Show specific page
+        function showPage(index) {
+            const pages = document.querySelectorAll('.story-page');
+            pages.forEach(page => page.classList.remove('active'));
+
+            const targetPage = document.getElementById(`page-${index}`);
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+
+            currentPageIndex = index;
+            updateNavigation();
+        }
+
+        // Navigate to next page
+        function nextPage() {
+            if (currentPageIndex < storyPages.length - 1) {
+                showPage(currentPageIndex + 1);
+            }
+        }
+
+        // Navigate to previous page
+        function previousPage() {
+            if (currentPageIndex > 0) {
+                showPage(currentPageIndex - 1);
+            }
+        }
+
+        // Update navigation buttons
+        function updateNavigation() {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+
+            prevBtn.disabled = currentPageIndex === 0;
+            nextBtn.disabled = currentPageIndex === storyPages.length - 1;
+
+            document.getElementById('currentPage').textContent = currentPageIndex + 1;
+        }
+
+        // Update page indicator
+        function updatePageIndicator() {
+            document.getElementById('totalPages').textContent = storyPages.length;
+        }
+
+        // Add new page to the story
+        function addNewPage() {
+            const titleInput = document.getElementById('newPageTitle');
+            const contentInput = document.getElementById('newPageContent');
+
+            const title = titleInput.value.trim();
+            const content = contentInput.value.trim();
+
+            if (title && content) {
+                // Add new page
+                storyPages.push({
+                    title: title,
+                    content: content
+                });
+
+                // Re-render pages
+                renderPages();
+
+                // Navigate to the new page
+                showPage(storyPages.length - 1);
+
+                // Clear inputs
+                titleInput.value = '';
+                contentInput.value = '';
+
+                alert('New page added! Keep the story going!');
+            } else {
+                alert('Please enter both a title and content for the new page.');
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                previousPage();
+            } else if (e.key === 'ArrowRight') {
+                nextPage();
+            }
+        });
+
+        // Initialize on load
+        window.onload = initializeStorybook;
+    </script>
+</body>
+</html>
