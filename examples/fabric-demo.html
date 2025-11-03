@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Fabric.js Demo - Interactive Elements</title>
+  <style>body{margin:0;font-family:Arial;background:#eef2ff;display:flex;align-items:center;justify-content:center;height:100vh}#canvas-holder{background:white;padding:12px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.12)}</style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.0/fabric.min.js"></script>
+</head>
+<body>
+  <div id="canvas-holder"><canvas id="c" width="900" height="340"></canvas></div>
+  <script>
+    const canvas = new fabric.Canvas('c', { selection: false })
+
+    // floor and sky (simple rectangles)
+    const sky = new fabric.Rect({ left:0, top:0, width:900, height:200, fill:'#87CEEB', selectable:false })
+    const floor = new fabric.Rect({ left:0, top:200, width:900, height:140, fill:'#CBB28A', selectable:false })
+    canvas.add(sky, floor)
+
+    // bed (group)
+    const bedBase = new fabric.Rect({ left:320, top:210, width:240, height:80, fill:'#DEB887', rx:8, ry:8 })
+    const pillow = new fabric.Rect({ left:360, top:190, width:80, height:30, fill:'#fff1c9', rx:6, ry:6 })
+    const bed = new fabric.Group([bedBase, pillow], { left:0, top:0, selectable:false })
+    canvas.add(bed)
+
+    // kid: head (circle) + body (rect) made draggable
+    const head = new fabric.Circle({ left:390, top:160, radius:25, fill:'#FFD8A8', originX:'center', originY:'center' })
+    const body = new fabric.Rect({ left:390-30, top:185, width:60, height:35, fill:'#4A90E2', rx:6, ry:6 })
+    const kid = new fabric.Group([body, head], { left:0, top:0 })
+    kid.set({ left:370, top:140, hasControls:false })
+    canvas.add(kid)
+
+    // make kid draggable
+    kid.set('selectable', true)
+
+    // constrain vertical movement a bit
+    kid.on('moving', function(e){
+      const obj = e.target
+      if (obj.top < 100) obj.top = 100
+      if (obj.top > 220) obj.top = 220
+    })
+
+    // bouncing animation via fabric's requestAnimationFrame
+    let dir = 1
+    function animate(){
+      kid.top += 0.4 * dir
+      if (kid.top > 150) dir = -1
+      if (kid.top < 138) dir = 1
+      kid.setCoords()
+      canvas.requestRenderAll()
+      requestAnimationFrame(animate)
+    }
+    animate()
+  </script>
+</body>
+</html>

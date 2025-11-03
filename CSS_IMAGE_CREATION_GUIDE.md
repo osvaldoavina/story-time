@@ -97,10 +97,10 @@ Each element can have two pseudo-elements that act as additional "virtual" eleme
 .tree {
     width: 60px;
     height: 100px;
-    background: linear-gradient(to bottom, 
-        #8B4513 0%, 
-        #654321 40%, 
-        #228B22 40%, 
+    background: linear-gradient(to bottom,
+        #8B4513 0%,
+        #654321 40%,
+        #228B22 40%,
         #2E8B57 100%);
     clip-path: polygon(
         50% 0%,      /* Top point */
@@ -126,17 +126,17 @@ Each element can have two pseudo-elements that act as additional "virtual" eleme
 
 /* Multi-color gradient */
 .rainbow {
-    background: linear-gradient(135deg, 
-        #FF6B9D 0%, 
-        #FEC194 25%, 
-        #EED971 50%, 
-        #C5E99B 75%, 
+    background: linear-gradient(135deg,
+        #FF6B9D 0%,
+        #FEC194 25%,
+        #EED971 50%,
+        #C5E99B 75%,
         #9ED9D8 100%);
 }
 
 /* Split background (floor and sky) */
 .room {
-    background: linear-gradient(to bottom, 
+    background: linear-gradient(to bottom,
         #87CEEB 0%,      /* Sky start */
         #E0F6FF 50%,     /* Sky end */
         #8B7355 50%,     /* Floor start (hard stop) */
@@ -150,18 +150,18 @@ Each element can have two pseudo-elements that act as additional "virtual" eleme
 ```css
 /* Circular gradient from center */
 .portal {
-    background: radial-gradient(circle at center, 
-        #00D9FF 0%, 
-        #0080FF 30%, 
-        #0040C0 60%, 
+    background: radial-gradient(circle at center,
+        #00D9FF 0%,
+        #0080FF 30%,
+        #0040C0 60%,
         #001A4D 100%);
 }
 
 /* Energy glow effect */
 .energy {
-    background: radial-gradient(circle, 
-        rgba(255, 215, 0, 0.8) 0%, 
-        rgba(255, 165, 0, 0.4) 50%, 
+    background: radial-gradient(circle,
+        rgba(255, 215, 0, 0.8) 0%,
+        rgba(255, 165, 0, 0.4) 50%,
         transparent 70%);
 }
 ```
@@ -177,7 +177,7 @@ Each element can have two pseudo-elements that act as additional "virtual" eleme
 /* Multiple borders using box-shadow */
 .fancy-border {
     border: 8px solid #FFD700;
-    box-shadow: 
+    box-shadow:
         0 0 30px rgba(255, 215, 0, 0.8),      /* Outer glow */
         inset 0 0 20px rgba(0, 0, 0, 0.2);    /* Inner shadow */
 }
@@ -204,7 +204,7 @@ Each element can have two pseudo-elements that act as additional "virtual" eleme
 
 /* Multiple shadows */
 .complex {
-    box-shadow: 
+    box-shadow:
         0 5px 15px rgba(0, 0, 0, 0.3),        /* Main shadow */
         inset 0 0 20px rgba(255, 255, 255, 0.5); /* Inner highlight */
 }
@@ -222,11 +222,11 @@ Each element can have two pseudo-elements that act as additional "virtual" eleme
 ```css
 /* Floating animation */
 @keyframes float {
-    0%, 100% { 
-        transform: translateY(0px); 
+    0%, 100% {
+        transform: translateY(0px);
     }
-    50% { 
-        transform: translateY(-30px); 
+    50% {
+        transform: translateY(-30px);
     }
 }
 
@@ -246,13 +246,13 @@ Each element can have two pseudo-elements that act as additional "virtual" eleme
 
 /* Pulse animation */
 @keyframes pulse {
-    0%, 100% { 
-        transform: scale(1); 
-        opacity: 1; 
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
     }
-    50% { 
-        transform: scale(1.2); 
-        opacity: 0.6; 
+    50% {
+        transform: scale(1.2);
+        opacity: 0.6;
     }
 }
 
@@ -388,7 +388,7 @@ function addIllustrationElements(illustration, pageIndex) {
         const kid = document.createElement('div');
         kid.className = 'kid';
         illustration.appendChild(kid);
-        
+
     } else if (pageIndex === 1) {
         // Wizard scene - add sparkles
         for (let i = 1; i <= 3; i++) {
@@ -396,7 +396,7 @@ function addIllustrationElements(illustration, pageIndex) {
             sparkle.className = `sparkle${i}`;
             illustration.appendChild(sparkle);
         }
-        
+
     } else if (pageIndex === 5) {
         // Portal scene - add particles
         for (let i = 1; i <= 3; i++) {
@@ -416,19 +416,19 @@ function createStars(container, count) {
     for (let i = 0; i < count; i++) {
         const star = document.createElement('div');
         star.className = 'star';
-        
+
         // Random position
         star.style.left = Math.random() * 100 + '%';
         star.style.top = Math.random() * 100 + '%';
-        
+
         // Random size
         const size = Math.random() * 3 + 2; // 2-5px
         star.style.width = size + 'px';
         star.style.height = size + 'px';
-        
+
         // Random animation delay
         star.style.animationDelay = Math.random() * 3 + 's';
-        
+
         container.appendChild(star);
     }
 }
@@ -449,7 +449,7 @@ function createStars(container, count) {
 ```css
 /* Page 1 - Bedroom Scene */
 .illustration-1 {
-    background: linear-gradient(to bottom, 
+    background: linear-gradient(to bottom,
         #87CEEB 0%,     /* Sky blue */
         #E0F6FF 50%,    /* Light blue */
         #8B7355 50%,    /* Floor brown */
@@ -471,8 +471,8 @@ function createStars(container, count) {
     height: 120px;
     background: linear-gradient(135deg, #B0E0E6 0%, #87CEEB 100%);
     border: 8px solid #654321;
-    box-shadow: 
-        inset 0 0 30px rgba(255, 255, 255, 0.5), 
+    box-shadow:
+        inset 0 0 30px rgba(255, 255, 255, 0.5),
         0 5px 20px rgba(0, 0, 0, 0.3);
 }
 
@@ -485,7 +485,7 @@ function createStars(container, count) {
     transform: translateX(-50%);
     width: 200px;
     height: 80px;
-    background: linear-gradient(to bottom, 
+    background: linear-gradient(to bottom,
         #8B4513 0%,     /* Dark wood */
         #654321 20%,    /* Darker wood */
         #DEB887 20%,    /* Bedding */
@@ -541,14 +541,14 @@ function createStars(container, count) {
 // Render function
 function renderPages() {
     const container = document.getElementById('storyPages');
-    
+
     storyPages.forEach((page, index) => {
         const pageDiv = document.createElement('div');
         pageDiv.className = 'story-page';
         pageDiv.id = `page-${index}`;
-        
+
         let content = `
-            <div class="page-illustration illustration-${index + 1}" 
+            <div class="page-illustration illustration-${index + 1}"
                  id="illustration-${index + 1}"></div>
             <div class="chapter-header">
                 <div class="chapter-number">${page.chapter}</div>
@@ -559,10 +559,10 @@ function renderPages() {
             </div>
             <p>${page.content}</p>
         `;
-        
+
         pageDiv.innerHTML = content;
         container.appendChild(pageDiv);
-        
+
         // Add dynamic elements
         const illustration = pageDiv.querySelector('.page-illustration');
         addDynamicElements(illustration, index);
@@ -577,7 +577,7 @@ function addDynamicElements(illustration, pageIndex) {
             kid.className = 'kid';
             illustration.appendChild(kid);
             break;
-            
+
         case 1: // Wizard
             for (let i = 1; i <= 3; i++) {
                 const sparkle = document.createElement('div');
@@ -585,7 +585,7 @@ function addDynamicElements(illustration, pageIndex) {
                 illustration.appendChild(sparkle);
             }
             break;
-            
+
         case 5: // Portal
             for (let i = 1; i <= 3; i++) {
                 const particle = document.createElement('div');
@@ -660,7 +660,7 @@ Use z-index to control overlapping:
     .illustration {
         height: 200px;
     }
-    
+
     .illustration .element {
         font-size: 0.8em;
     }
@@ -778,7 +778,7 @@ Use z-index to control overlapping:
 ```css
 /* Glow effect */
 .glow {
-    box-shadow: 
+    box-shadow:
         0 0 20px rgba(255, 215, 0, 0.8),
         0 0 40px rgba(255, 215, 0, 0.6),
         0 0 60px rgba(255, 215, 0, 0.4);
@@ -791,9 +791,9 @@ Use z-index to control overlapping:
 }
 
 .shimmer {
-    background: linear-gradient(90deg, 
-        transparent 0%, 
-        rgba(255, 255, 255, 0.8) 50%, 
+    background: linear-gradient(90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.8) 50%,
         transparent 100%);
     background-size: 200px 100%;
     animation: shimmer 2s infinite;
@@ -810,11 +810,11 @@ Use z-index to control overlapping:
 }
 
 @keyframes particleFloat {
-    0%, 100% { 
+    0%, 100% {
         transform: translateY(0) scale(1);
         opacity: 1;
     }
-    50% { 
+    50% {
         transform: translateY(-30px) scale(1.5);
         opacity: 0.5;
     }
@@ -869,3 +869,62 @@ Creating illustrations with CSS and JavaScript provides:
 Start simple and build complexity gradually. Combine basic shapes to create complex scenes!
 
 Happy coding! 🎨✨
+
+---
+
+## Framework-specific Quick Guides and Examples
+
+Below are short how-tos for the recommended libraries and links to CDN-based demo files (in `examples/`). These demos are minimal proofs-of-concept you can open in a browser.
+
+### SVG.js + GSAP (Recommended)
+
+- Demo: `examples/svg-gsap.html`
+- When to use: scalable vector illustrations with smooth timeline animations.
+- Quick steps:
+    1. Add SVG.js + GSAP via CDN.
+    2. Create an SVG drawing container and draw shapes with SVG.js.
+    3. Use GSAP to animate DOM/SVG nodes (translate, rotate, scale, etc.).
+
+### Fabric.js
+
+- Demo: `examples/fabric-demo.html`
+- When to use: interactive canvas objects (drag/drop, editing).
+- Quick steps:
+    1. Include Fabric.js via CDN.
+    2. Create a Canvas and add shapes (Circle, Rect, Group).
+    3. Use Fabric events (`object:moving`, `mouse:down`) to add interactivity.
+
+### Rough.js
+
+- Demo: `examples/rough-demo.html`
+- When to use: hand-drawn style for whimsical children’s illustrations.
+- Quick steps:
+    1. Load Rough.js (ESM or bundled) and get a rough canvas.
+    2. Draw shapes (rectangle, circle) with `rc.rectangle`/`rc.circle`.
+    3. Combine hachure/fill styles for a sketchy look.
+
+### Three.js
+
+- Demo: `examples/threejs-demo.html`
+- When to use: immersive 3D scenes or subtle 3D enhancements.
+- Quick steps:
+    1. Include Three.js (CDN).
+    2. Create scene, camera, renderer and add light.
+    3. Create meshes (Sphere, Box), animate with `requestAnimationFrame`.
+
+### Lottie
+
+- Demo: `examples/lottie-demo.html`
+- When to use: designer-made vector animations exported from After Effects.
+- Quick steps:
+    1. Add `lottie-web` via CDN.
+    2. Host or add a Lottie JSON path and call `lottie.loadAnimation`.
+    3. Control playback (play, stop, goToAndStop) through Lottie's API.
+
+---
+
+If you'd like, I can now:
+- Convert one of these CDN demos into an npm-based project with `package.json` and local build scripts; or
+- Wire one demo into your `storybook.html` so each page uses the framework's artwork instead of CSS illustrations.
+
+Which would you prefer next? (npm project / integrate into storybook / create more demos)

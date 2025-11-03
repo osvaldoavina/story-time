@@ -1,0 +1,56 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Three.js Demo - Simple 3D Scene</title>
+  <style>body{margin:0;background:#0b1220;display:flex;align-items:center;justify-content:center;height:100vh} #canvas{width:900px;height:340px;background:white;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.2)}</style>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js"></script>
+</head>
+<body>
+  <div id="canvas"></div>
+  <script>
+    const container = document.getElementById('canvas')
+    const scene = new THREE.Scene()
+    const camera = new THREE.PerspectiveCamera(50, 900/340, 0.1, 1000)
+    const renderer = new THREE.WebGLRenderer({ antialias: true })
+    renderer.setSize(900,340)
+    container.appendChild(renderer.domElement)
+
+    // Light
+    const light = new THREE.DirectionalLight(0xffffff, 1)
+    light.position.set(5,10,7)
+    scene.add(light)
+
+    // Floor
+    const floorGeo = new THREE.PlaneGeometry(20, 10)
+    const floorMat = new THREE.MeshStandardMaterial({ color: 0xCBB28A })
+    const floor = new THREE.Mesh(floorGeo, floorMat)
+    floor.rotation.x = -Math.PI/2
+    floor.position.y = -1
+    scene.add(floor)
+
+    // Kid head (sphere) and body (box)
+    const headGeo = new THREE.SphereGeometry(0.6, 32, 32)
+    const headMat = new THREE.MeshStandardMaterial({ color: 0xFFD8A8 })
+    const head = new THREE.Mesh(headGeo, headMat)
+    head.position.set(0,0.6,0)
+    scene.add(head)
+
+    const bodyGeo = new THREE.BoxGeometry(1.2, 0.8, 0.6)
+    const bodyMat = new THREE.MeshStandardMaterial({ color: 0x4A90E2 })
+    const body = new THREE.Mesh(bodyGeo, bodyMat)
+    body.position.set(0,-0.1,0)
+    scene.add(body)
+
+    camera.position.set(0,1.5,4)
+
+    function animate(){
+      requestAnimationFrame(animate)
+      head.rotation.y += 0.01
+      body.rotation.y += 0.005
+      renderer.render(scene, camera)
+    }
+    animate()
+  </script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Lottie Demo - Use Designer Animations</title>
+  <style>body{margin:0;font-family:Arial;background:#f4f7ff;display:flex;align-items:center;justify-content:center;height:100vh} #container{width:900px;height:340px;border-radius:12px;background:white;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.12)}</style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.9.6/lottie.min.js"></script>
+</head>
+<body>
+  <div id="container"><div id="anim" style="width:320px;height:320px"></div></div>
+  <script>
+    // Example using a public Lottie JSON file. Replace `path` with your own animation exported JSON or a hosted URL.
+    const anim = lottie.loadAnimation({
+      container: document.getElementById('anim'),
+      renderer: 'svg',
+      loop: true,
+      autoplay: true,
+      path: 'https://assets6.lottiefiles.com/packages/lf20_jtbfg2nb.json' // small public sample
+    })
+  </script>
+</body>
+</html>

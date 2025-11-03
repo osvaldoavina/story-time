@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Rough.js Demo - Hand-drawn Style</title>
+  <style>body{margin:0;font-family:Arial;background:#fff7ee;display:flex;align-items:center;justify-content:center;height:100vh}#stage{background:white;padding:12px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.12)}</style>
+  <script src="https://cdn.jsdelivr.net/npm/roughjs@4.3.1/bundled/rough.esm.js" type="module"></script>
+</head>
+<body>
+  <div id="stage"><canvas id="c" width="900" height="340"></canvas></div>
+  <script type="module">
+    import rough from 'https://cdn.jsdelivr.net/npm/roughjs@4.3.1/bundled/rough.esm.js'
+    const canvas = document.getElementById('c')
+    const rc = rough.canvas(canvas)
+
+    // sky
+    rc.rectangle(0,0,900,200,{fill:'#87CEEB', fillStyle:'hachure', seed:1})
+    rc.rectangle(0,200,900,140,{fill:'#CBB28A', fillStyle:'hachure', seed:2})
+
+    // bed (hand drawn)
+    rc.rectangle(320,210,240,80,{fill:'#DEB887', stroke:'#8B4513', strokeWidth:2, fillStyle:'solid'})
+    rc.rectangle(360,190,80,30,{fill:'#fff1c9', stroke:'#d2b48c', fillStyle:'solid'})
+
+    // kid (head + body)
+    rc.circle(425,165,50,{fill:'#FFD8A8', stroke:'#cfa379', fillStyle:'solid'})
+    rc.rectangle(395,190,60,35,{fill:'#4A90E2', fillStyle:'solid', stroke:'#3b78c0'})
+
+    // scribbly sparkle for magic
+    rc.circle(730,80,16,{fill:'#FFD700', fillStyle:'dots'})
+  </script>
+</body>
+</html>

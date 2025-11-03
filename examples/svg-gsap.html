@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>SVG.js + GSAP Demo - Storybook</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; background: #f3f6ff; display:flex; align-items:center; justify-content:center; height:100vh; }
+    .stage { width: 900px; max-width:95vw; height:340px; background: white; border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,0.12); padding:12px }
+  </style>
+  <!-- CDN: SVG.js v3 and GSAP -->
+  <script src="https://cdn.jsdelivr.net/npm/@svgdotjs/svg.js@3.1/dist/svg.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12/dist/gsap.min.js"></script>
+</head>
+<body>
+  <div class="stage" id="stage"></div>
+
+  <script>
+    const draw = SVG().addTo('#stage').size('100%','100%')
+
+    // Background sky and floor
+    draw.rect('100%','60%').fill('#87CEEB').y(0)
+    draw.rect('100%','40%').fill('#CBB28A').y('60%')
+
+    // Bed
+    const bed = draw.group()
+    bed.rect(220,86).fill('#DEB887').radius(8).move(300,170).stroke({width:2, color:'#8B4513'})
+    bed.rect(200,50).fill('#8B4513').move(310,190).radius(6)
+
+    // Kid (head + body)
+    const kid = draw.group().move(370,140)
+    kid.circle(50).fill('#FFD8A8').move(0,0).stroke({width:1, color:'#cfa379'})
+    kid.rect(60,40).fill('#4A90E2').move(-5,40).radius(8)
+
+    // Eyes (two lines for bored look)
+    kid.line(8,20,22,20).stroke({width:3, color:'#333', linecap:'round'})
+    kid.line(38,20,52,20).stroke({width:3, color:'#333', linecap:'round'})
+
+    // Simple floating animation using GSAP
+    gsap.to(kid.node, { y: '-=8', duration: 1.6, yoyo:true, repeat:-1, ease:'sine.inOut' })
+
+    // Wizard sparkle example (small decorative)
+    const sparkle = draw.circle(12).fill('#FFD700').move(720,70).opacity(0.9)
+    gsap.to(sparkle.node, { scale:1.6, duration:0.9, repeat:-1, yoyo:true, transformOrigin:'50% 50%' })
+  </script>
+</body>
+</html>
